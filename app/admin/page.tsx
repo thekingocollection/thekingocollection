@@ -20,7 +20,7 @@ export default function AdminPage() {
     const slug = form.name.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     const id = editingId ?? `${slug}-${Date.now().toString(36)}`;
     const product: Product = { ...form, id, slug, price: Number(form.price), image: form.image || 'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=1000&q=85' };
-    setProducts((current: Product[]) => editingId ? current.map(item => item.id === editingId ? product : item) : [product, ...current]);
+    setProducts(editingId ? products.map(item => item.id === editingId ? product : item) : [product, ...products]);
     setForm(blankProduct); setEditingId(null); setSaved(true); window.setTimeout(() => setSaved(false), 2500);
   }
   function editProduct(product: Product) {
@@ -29,7 +29,7 @@ export default function AdminPage() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   function deleteProduct(id: string) {
-    if (window.confirm('Remove this product from this browser’s catalog?')) setProducts((current: Product[]) => current.filter(item => item.id !== id));
+    if (window.confirm('Remove this product from this browser’s catalog?')) setProducts(products.filter(item => item.id !== id));
   }
 
   if (!ready) return <main className="page-shell"><p>Loading this browser's store data…</p></main>;
