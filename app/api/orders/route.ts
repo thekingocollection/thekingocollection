@@ -21,7 +21,7 @@ export async function POST(request: NextRequest) {
       const p = products.find((x: any) => x.id === item.productId);
       if (!p) throw new Error('Product not found while normalizing order items.');
       const quantity = Math.max(1, Math.min(20, Math.floor(Number(item.quantity) || 1)));
-      return { product_id: p.id, name: p.name, unit_price: Number(p.price), quantity, personalization: String(item.personalization ?? '').slice(0, 500) };
+      return { product_id: p.id, name: p.name, unit_price: Number(p.price), quantity, personalization: String(item.personalization ?? '').slice(0, 1800) };
     });
     const total = normalized.reduce((sum: number, item: any) => sum + item.unit_price * item.quantity, 0);
     const { data, error } = await supabase.from('orders').insert({
