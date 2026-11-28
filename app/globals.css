@@ -86,3 +86,21 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
  .product-search{width:100%;min-height:45px}
  .sort-control{align-self:flex-end}
 }
+
+/* Product customization experience */
+.customize-panel{display:flex;flex-direction:column;gap:13px;margin:24px 0;padding:20px;border:1px solid var(--line);background:#fffdf9}
+.customize-panel h2{font-family:inherit;font-size:20px;font-weight:500;margin:0}
+.customize-help{font-size:12px;line-height:1.7;color:#81796d;margin:-5px 0 2px}
+.customize-panel .personalization-field{display:flex;flex-direction:column;gap:7px;font-size:11px;color:#4c463d}
+.customize-panel .personalization-field span{font-size:10px;color:#928a7e;font-weight:400}
+.customize-panel input:not([type=file]),.customize-panel textarea{width:100%;border:1px solid #e9e3d8;background:#fff;padding:11px 12px;color:var(--ink);font:inherit;font-size:12px;outline:0}
+.customize-panel input:focus,.customize-panel textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(177,139,75,.08)}
+.customize-panel input[type=file]{font-size:11px;max-width:100%}
+.customize-two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.upload-status{display:flex;align-items:center;gap:8px;font-size:11px;color:#6e633f;margin:0}
+.upload-status button{border:0;background:transparent;display:inline-flex;cursor:pointer;color:#8d7960}
+.upload-error{font-size:11px;color:#a22;margin:0}
+.personalization-note{display:flex;flex-direction:column;gap:4px;font-size:10px;color:#6e665a;line-height:1.5}
+.personalization-note b{font-weight:600;color:#4b443b}
+.detail-fineprint{font-size:10px;line-height:1.6;color:#8b8378;margin-top:12px}
+@media(max-width:650px){.customize-panel{padding:15px}.customize-two-col{grid-template-columns:1fr}}
