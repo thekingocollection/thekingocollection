@@ -1,75 +1,36 @@
 'use client';
-
-import { ChangeEvent, useState } from 'react';
+import { ChangeEvent, useMemo, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, Check, Heart, MessageCircle, Upload, X } from 'lucide-react';
+import { ArrowLeft, Check, Heart, MessageCircle, X, Sparkles, PackageCheck } from 'lucide-react';
 import { useStore } from '@/components/store-provider';
 import { formatPrice } from '@/lib/catalog';
-
-export default function ProductPage() {
-  const params = useParams<{ slug: string }>();
-  const { products, addToCart } = useStore();
-  const product = products.find(item => item.slug === params.slug);
-  const [details, setDetails] = useState({ name: '', date: '', color: '', size: '', instructions: '' });
-  const [photoUrl, setPhotoUrl] = useState('');
-  const [photoName, setPhotoName] = useState('');
-  const [uploading, setUploading] = useState(false);
-  const [uploadError, setUploadError] = useState('');
-  const [added, setAdded] = useState(false);
-
-  async function uploadPhoto(event: ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0];
-    if (!file) return;
-    setUploadError('');
-    setUploading(true);
-    try {
-      const body = new FormData();
-      body.append('file', file);
-      const response = await fetch('/api/customization-upload', { method: 'POST', body });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || 'Photo upload failed.');
-      setPhotoUrl(result.url);
-      setPhotoName(file.name);
-    } catch (error) {
-      setUploadError(error instanceof Error ? error.message : 'Photo upload failed.');
-    } finally {
-      setUploading(false);
-      event.target.value = '';
-    }
-  }
-
-  if (!product) return <main className="page-shell not-found"><span className="eyebrow">A LITTLE DETOUR</span><h1>We couldn't find <em>that gift.</em></h1><p>It may have been moved or is no longer available.</p><Link href="/#shop" className="button button-dark">Back to the collection <span>↗</span></Link></main>;
-
-  function addCustomizedProduct() {
-    if (!product) return;
-    const customization = JSON.stringify({ name: details.name, date: details.date, color: details.color, size: details.size, instructions: details.instructions, photoUrl });
-    addToCart(product.id, 1, customization);
-    setAdded(true);
-    window.setTimeout(() => setAdded(false), 2200);
-  }
-
-  return <main className="page-shell product-page">
-    <Link href="/#shop" className="back-link"><ArrowLeft size={15} /> Back to the collection</Link>
-    <div className="detail-layout"><div className="detail-image"><img src={product.image} alt={product.name} /></div><div className="detail-copy"><span className="eyebrow">{product.category.toUpperCase()} {product.tag ? ` · ${product.tag}` : ''}</span><h1>{product.name.split(' ').slice(0, -1).join(' ')} <em>{product.name.split(' ').slice(-1)}</em></h1><strong className="detail-price">{formatPrice(product.price)}</strong><p className="detail-description">{product.description}</p><div className="detail-perks"><span><Heart size={16} /> Made with care</span><span><MessageCircle size={16} /> Customized for you</span></div>
-      <section className="customize-panel">
-        <span className="eyebrow">MAKE IT YOURS</span>
-        <h2>Customize this gift</h2>
-        <p className="customize-help">Add the details you want us to use while making your gift. You can leave any field blank.</p>
-        <label className="personalization-field">Name / couple names<input value={details.name} onChange={e => setDetails({ ...details, name: e.target.value })} maxLength={100} placeholder="e.g. Rahul & Priya" /></label>
-        <label className="personalization-field">Date / occasion<input value={details.date} onChange={e => setDetails({ ...details, date: e.target.value })} maxLength={60} placeholder="e.g. 14 February 2027" /></label>
-        <div className="customize-two-col">
-          <label className="personalization-field">Preferred color<input value={details.color} onChange={e => setDetails({ ...details, color: e.target.value })} maxLength={60} placeholder="e.g. Pink and gold" /></label>
-          <label className="personalization-field">Size / measurement<input value={details.size} onChange={e => setDetails({ ...details, size: e.target.value })} maxLength={60} placeholder="e.g. 10 inch" /></label>
-        </div>
-        <label className="personalization-field">Upload reference photo <span>JPG, PNG or WEBP · up to 5 MB · optional</span><input type="file" accept="image/jpeg,image/png,image/webp" onChange={uploadPhoto} disabled={uploading}/></label>
-        {uploading && <p className="upload-status">Uploading your photo…</p>}
-        {photoName && <p className="upload-status"><Check size={14}/> {photoName} uploaded <button type="button" onClick={() => { setPhotoUrl(''); setPhotoName(''); }} aria-label="Remove uploaded photo"><X size={14}/></button></p>}
-        {uploadError && <p role="alert" className="upload-error">{uploadError}</p>}
-        <label className="personalization-field">Special instructions<textarea rows={3} value={details.instructions} onChange={e => setDetails({ ...details, instructions: e.target.value })} maxLength={500} placeholder="Tell us any design details or special requests…" /></label>
-      </section>
-      <button className="button button-dark full-button" disabled={uploading} onClick={addCustomizedProduct}>{added ? <><Check size={17} /> Added to your bag</> : <>Add to bag <span>{formatPrice(product.price)}</span></>}</button>
-      <p className="detail-fineprint">Your customization details and uploaded reference photo will be attached to your order. Orders are placed directly at checkout.</p>
-    </div></div>
-  </main>;
+const sizes=[{label:'Standard',extra:0},{label:'10 inch',extra:100},{label:'12 inch',extra:250}];
+const designs=['Classic floral','Minimal elegant','Photo embroidery','As per my reference'];
+const colours=['Pink & gold','Red & gold','Royal blue & gold','Ivory & gold','Custom colour'];
+export default function ProductPage(){
+ const params=useParams<{slug:string}>(); const {products,addToCart}=useStore(); const product=products.find(item=>item.slug===params.slug);
+ const [details,setDetails]=useState({name:'',date:'',color:'Pink & gold',size:'Standard',design:'Classic floral',message:'',instructions:'',giftWrap:false,quantity:1});
+ const [photoUrl,setPhotoUrl]=useState(''); const [photoName,setPhotoName]=useState(''); const [uploading,setUploading]=useState(false); const [uploadError,setUploadError]=useState(''); const [added,setAdded]=useState(false);
+ const estimate=useMemo(()=> (product?.price??0)+(sizes.find(x=>x.label===details.size)?.extra??0)+(details.giftWrap?99:0),[product,details.size,details.giftWrap]);
+ async function uploadPhoto(event:ChangeEvent<HTMLInputElement>){const file=event.target.files?.[0];if(!file)return;if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024){setUploadError('Please choose a JPG, PNG or WEBP image up to 5 MB.');event.target.value='';return;}setUploadError('');setUploading(true);try{const body=new FormData();body.append('file',file);const response=await fetch('/api/customization-upload',{method:'POST',body});const result=await response.json();if(!response.ok)throw new Error(result.error||'Photo upload failed.');setPhotoUrl(result.url);setPhotoName(file.name);}catch(error){setUploadError(error instanceof Error?error.message:'Photo upload failed.');}finally{setUploading(false);event.target.value='';}}
+ if(!product)return <main className="page-shell not-found"><span className="eyebrow">A LITTLE DETOUR</span><h1>We couldn't find <em>that gift.</em></h1><p>It may have been moved or is no longer available.</p><Link href="/#shop" className="button button-dark">Back to the collection <span>↗</span></Link></main>;
+ const message=['Hello The Kingo Collection! I would like to place a custom order.',`Product: ${product.name}`,`Estimated total: ${formatPrice(estimate*details.quantity)}`,`Quantity: ${details.quantity}`,`Size: ${details.size}`,`Colour: ${details.color}`,`Design: ${details.design}`,`Name(s): ${details.name||'Not specified'}`,`Date / occasion: ${details.date||'Not specified'}`,`Personal message: ${details.message||'Not specified'}`,`Gift packaging: ${details.giftWrap?'Yes (+₹99)':'No'}`,`Reference photo: ${photoUrl||'Not attached'}`,`Instructions: ${details.instructions||'None'}`].join('\n');
+ const whatsappUrl='https://wa.me/918260240499?text='+encodeURIComponent(message);
+ function addCustomizedProduct(){addToCart(product.id,details.quantity,JSON.stringify({...details,photoUrl,estimatedUnitPrice:estimate}));setAdded(true);window.setTimeout(()=>setAdded(false),2200);}
+ return <main className="page-shell product-page"><Link href="/#shop" className="back-link"><ArrowLeft size={15}/> Back to the collection</Link><div className="detail-layout"><div className="detail-image detail-image-zoom"><img src={product.image} alt={product.name}/><span className="image-caption">A THOUGHTFUL GIFT, MADE PERSONAL</span></div><div className="detail-copy"><span className="eyebrow">{product.category.toUpperCase()} {product.tag?` · ${product.tag}`:''}</span><h1>{product.name.split(' ').slice(0,-1).join(' ')} <em>{product.name.split(' ').slice(-1)}</em></h1><strong className="detail-price">{formatPrice(product.price)}</strong><p className="detail-description">{product.description}</p><div className="detail-perks"><span><Heart size={16}/> Handmade with care</span><span><PackageCheck size={16}/> Gift-ready packaging</span></div>
+ <section className="customize-panel"><span className="eyebrow">MAKE IT YOURS</span><h2>Customize this gift</h2><p className="customize-help">Your selections create a request preview. The final design and any additional charges can be confirmed with our team.</p>
+ <label className="personalization-field">Size<select value={details.size} onChange={e=>setDetails({...details,size:e.target.value})}>{sizes.map(x=><option key={x.label} value={x.label}>{x.label}{x.extra?` (+₹${x.extra})`:''}</option>)}</select></label>
+ <label className="personalization-field">Preferred colour<select value={details.color} onChange={e=>setDetails({...details,color:e.target.value})}>{colours.map(x=><option key={x}>{x}</option>)}</select></label>
+ <label className="personalization-field">Design preference<select value={details.design} onChange={e=>setDetails({...details,design:e.target.value})}>{designs.map(x=><option key={x}>{x}</option>)}</select></label>
+ <label className="personalization-field">Name / couple names<input value={details.name} onChange={e=>setDetails({...details,name:e.target.value})} maxLength={100} placeholder="e.g. Rahul & Priya"/></label>
+ <label className="personalization-field">Special date / occasion<input value={details.date} onChange={e=>setDetails({...details,date:e.target.value})} maxLength={60} placeholder="e.g. 14 February 2027"/></label>
+ <label className="personalization-field">Personal message<input value={details.message} onChange={e=>setDetails({...details,message:e.target.value})} maxLength={180} placeholder="A short message to include"/></label>
+ <label className="personalization-field">Upload reference photo <span>JPG, PNG or WEBP · up to 5 MB · optional</span><input type="file" accept="image/jpeg,image/png,image/webp" onChange={uploadPhoto} disabled={uploading}/></label>
+ {uploading&&<p className="upload-status">Uploading your photo…</p>}{photoName&&<p className="upload-status"><Check size={14}/> {photoName} uploaded <button type="button" onClick={()=>{setPhotoUrl('');setPhotoName('');}} aria-label="Remove uploaded photo"><X size={14}/></button></p>}{uploadError&&<p role="alert" className="upload-error">{uploadError}</p>}
+ <label className="personalization-field">Additional instructions<textarea rows={3} value={details.instructions} onChange={e=>setDetails({...details,instructions:e.target.value})} maxLength={500} placeholder="Tell us any design details or special requests…"/></label>
+ <label className="gift-wrap-option"><input type="checkbox" checked={details.giftWrap} onChange={e=>setDetails({...details,giftWrap:e.target.checked})}/> Add premium gift packaging (+₹99)</label>
+ <label className="personalization-field quantity-field">Quantity<input type="number" min="1" max="20" value={details.quantity} onChange={e=>setDetails({...details,quantity:Math.max(1,Math.min(20,Number(e.target.value)||1))})}/></label>
+ <div className="custom-preview"><span><Sparkles size={15}/> YOUR CUSTOMIZATION SUMMARY</span><p>{details.name||'Your name(s)'} · {details.size} · {details.color}</p><small>{details.design}{details.date?` · ${details.date}`:''}{photoName?' · Reference photo attached':''}</small></div><div className="estimate-row"><span>Estimated total</span><strong>{formatPrice(estimate*details.quantity)}</strong></div><p className="estimate-note">Estimate includes selected size and gift packaging. Shipping or additional design charges, if any, will be confirmed before payment.</p></section>
+ <button className="button button-dark full-button" disabled={uploading} onClick={addCustomizedProduct}>{added?<><Check size={17}/> Added to your bag</>:<>Add to bag <span>{formatPrice(estimate*details.quantity)}</span></>}</button><a className="button whatsapp-order-button full-button" href={whatsappUrl} target="_blank" rel="noreferrer"><MessageCircle size={17}/> Send custom order on WhatsApp</a><p className="detail-fineprint">Your customization details and uploaded reference photo are attached to your cart order. This summary is not an exact rendered product mock-up.</p></div></div></main>;
 }
