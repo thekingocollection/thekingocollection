@@ -1,12 +1,12 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
 import { CheckCircle2, PackageCheck } from 'lucide-react';
 
 export default function OrderSuccessPage() {
-  const params = useSearchParams();
-  const orderId = params.get('order');
+  const [orderId, setOrderId] = useState('');
+  useEffect(() => { setOrderId(new URLSearchParams(window.location.search).get('order') || ''); }, []);
   return <main className="page-shell order-success-page">
     <div className="order-success-card">
       <CheckCircle2 size={48} strokeWidth={1.4}/>
