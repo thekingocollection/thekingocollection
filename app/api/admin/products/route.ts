@@ -20,7 +20,7 @@ export async function POST(request: NextRequest) {
   if (!await requireAdmin(request)) return NextResponse.json({ error: 'Admin access required.' }, { status: 401 });
   try {
     const body = await request.json();
-    const record = { name: String(body.name ?? '').trim(), slug: String(body.slug ?? '').trim(), category: String(body.category ?? '').trim(), description: String(body.description ?? ''), image_url: String(body.image_url ?? ''), price: Number(body.price), active: body.active !== false, stock: Math.max(0, Number(body.stock) || 0), personalization: Boolean(body.personalization) };
+    const record = { name: String(body.name ?? '').trim(), slug: String(body.slug ?? '').trim(), category: String(body.category ?? '').trim(), description: String(body.description ?? ''), image_url: String(body.image_url ?? ''), price: Number(body.price), cost_price: Math.max(0, Number(body.cost_price) || 0), active: body.active !== false, stock: Math.max(0, Number(body.stock) || 0), personalization: Boolean(body.personalization) };
     if (!record.name || !record.slug || !record.category || !Number.isFinite(record.price) || record.price < 0) return NextResponse.json({ error: 'Name, slug, category and valid price are required.' }, { status: 400 });
     const { data, error } = await getSupabaseAdmin().from('products').insert(record).select('*').single();
     if (error) throw error;
@@ -36,7 +36,7 @@ export async function PATCH(request: NextRequest) {
   try {
     const { id, ...body } = await request.json();
     if (!id) return NextResponse.json({ error: 'Product id is required.' }, { status: 400 });
-    const allowed = ['name','slug','category','description','image_url','price','active','stock','personalization'];
+    const allowed = ['name','slug','category','description','image_url','price','cost_price','active','stock','personalization'];
     const patch = Object.fromEntries(Object.entries(body).filter(([key]) => allowed.includes(key)));
     const { data, error } = await getSupabaseAdmin().from('products').update({ ...patch, updated_at: new Date().toISOString() }).eq('id', id).select('*').single();
     if (error) throw error;
