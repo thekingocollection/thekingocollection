@@ -355,3 +355,90 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .tkc-product-form label>small{display:block;margin-top:7px;color:#777;font-size:12px}
 .tkc-upload-preview{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px;padding:12px;border:1px solid #eadfcc;border-radius:12px;background:#fff}
 .tkc-upload-preview img{width:110px;height:110px;object-fit:cover;border-radius:9px;border:1px solid #eadfcc}
+
+
+/* FINAL ADMIN DESIGN SYSTEM — Burgundy + Cream Luxury */
+.tkc-admin{
+  --adm-burgundy:#7A1F3D;
+  --adm-cream:#FFF7EA;
+  --adm-card:#FFFFFF;
+  --adm-gold:#C9A227;
+  --adm-ink:#292929;
+  --adm-muted:#777777;
+  --adm-line:#EADFCC;
+  color:var(--adm-ink);
+  background:var(--adm-cream);
+  min-height:100vh;
+}
+.tkc-admin .tkc-sidebar{
+  background:var(--adm-burgundy);
+  color:#fff;
+}
+.tkc-admin .tkc-nav-group button.active{
+  background:var(--adm-gold);
+  color:#2B2418;
+  box-shadow:inset 3px 0 0 #fff;
+}
+.tkc-admin .tkc-nav-group button.active svg{color:#2B2418}
+.tkc-admin .tkc-main,.tkc-admin .tkc-content{background:var(--adm-cream)}
+.tkc-admin .tkc-topbar,.tkc-admin .tkc-panel,.tkc-admin .tkc-metric{
+  background:var(--adm-card);
+  border-color:var(--adm-line);
+}
+.tkc-admin .tkc-panel,.tkc-admin .tkc-metric{
+  box-shadow:0 6px 22px rgba(71,39,27,.055);
+}
+.tkc-admin .tkc-page-head h1,.tkc-admin .tkc-panel-head h2,
+.tkc-admin .tkc-panel>h2,.tkc-admin .tkc-coming h2{
+  color:var(--adm-burgundy);
+}
+.tkc-admin .tkc-page-head p,.tkc-admin .tkc-panel-head p,
+.tkc-admin .tkc-muted,.tkc-admin .tkc-metric-top,
+.tkc-admin .tkc-metric>small{color:var(--adm-muted)}
+.tkc-admin .tkc-primary{
+  background:var(--adm-gold);
+  border-color:#B58D1C;
+  color:#292316;
+}
+.tkc-admin .tkc-primary:hover{background:#B58D1C;color:#fff}
+.tkc-admin .tkc-table th{background:#F8EFE1;color:#725D43}
+.tkc-admin .tkc-table td{border-color:#F0E5D5}
+.tkc-admin .tkc-table-wrap{border-color:var(--adm-line);border-radius:6px}
+.tkc-admin .tkc-search,.tkc-admin .tkc-select,
+.tkc-admin .tkc-icon-button,.tkc-admin .tkc-outline{
+  border-color:var(--adm-line);
+}
+.tkc-admin .tkc-search:focus-within,
+.tkc-admin input:focus,.tkc-admin textarea:focus,.tkc-admin select:focus{
+  border-color:var(--adm-gold);
+  box-shadow:0 0 0 3px rgba(201,162,39,.12);
+}
+.tkc-admin .tkc-text-button,.tkc-admin .tkc-whatsapp,
+.tkc-admin .tkc-icon-button{color:var(--adm-burgundy)}
+.tkc-admin .tkc-tag,.tkc-admin .tkc-count{
+  background:#FBF1D9;color:var(--adm-burgundy);
+}
+.tkc-admin .tkc-bar-track{background:#F4EBDD}
+.tkc-admin .tkc-bar-track i{background:linear-gradient(180deg,#C9A227 0%,#7A1F3D 100%)}
+.tkc-admin .tkc-report-grid button:hover,
+.tkc-admin .tkc-custom-card:hover{border-color:#D7C18B;box-shadow:0 9px 24px rgba(71,39,27,.08)}
+.tkc-admin button,.tkc-admin a,.tkc-admin input,
+.tkc-admin select,.tkc-admin textarea{
+  transition:background-color .2s ease,color .2s ease,border-color .2s ease,
+    box-shadow .2s ease,transform .2s ease;
+}
+.tkc-admin button:focus-visible,.tkc-admin a:focus-visible,
+.tkc-admin input:focus-visible,.tkc-admin select:focus-visible,
+.tkc-admin textarea:focus-visible{outline:2px solid var(--adm-gold);outline-offset:2px}
+@media(max-width:760px){
+  .tkc-admin .tkc-sidebar{background:var(--adm-burgundy)}
+  .tkc-admin .tkc-topbar{background:rgba(255,255,255,.98)}
+  .tkc-admin .tkc-menu{color:var(--adm-burgundy)}
+  .tkc-admin .tkc-content{padding-left:16px;padding-right:16px}
+  .tkc-admin .tkc-table-wrap{max-width:100%;overflow-x:auto}
+}
+@media(prefers-reduced-motion:reduce){
+  .tkc-admin *,.tkc-admin *::before,.tkc-admin *::after{
+    transition:none!important;animation:none!important;scroll-behavior:auto!important
+  }
+}
