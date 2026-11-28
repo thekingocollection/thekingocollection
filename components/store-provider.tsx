@@ -48,6 +48,11 @@ export function StoreProvider({ children }: Readonly<{ children: React.ReactNode
 
   useEffect(() => {
     setProducts(readStorage(STORAGE_KEYS.products, initialProducts));
+    fetch('/api/catalog').then(response => response.ok ? response.json() : null).then(payload => {
+      if (Array.isArray(payload?.products) && payload.products.length) {
+        setProducts(payload.products.map((item: any) => ({ id: item.id, slug: item.slug, name: item.name, category: item.category, price: Number(item.price), description: item.description ?? '', image: item.image_url ?? '', personalization: Boolean(item.personalization) })));
+      }
+    }).catch(() => undefined);
     setCart(readStorage(STORAGE_KEYS.cart, []));
     setOrders(readStorage(STORAGE_KEYS.orders, []));
     setReady(true);
