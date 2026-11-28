@@ -56,3 +56,33 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Mobile navigation and easy product discovery */
+.header-actions{display:flex;align-items:center;gap:22px}
+.mobile-menu-toggle{display:none;border:0;background:transparent;padding:8px;color:var(--ink);cursor:pointer}
+.mobile-nav{display:none}
+.shop-tools-row{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 18px}
+.product-search{display:flex;align-items:center;gap:10px;width:min(100%,420px);min-height:43px;padding:0 13px;border:1px solid var(--line);background:#fff;color:#928875}
+.product-search:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(177,139,75,.09)}
+.product-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:11px}
+.product-search input::placeholder{color:#aaa397}
+.product-search button{border:0;background:transparent;color:#928875;display:grid;place-items:center;cursor:pointer;padding:4px}
+.results-count{font-size:10px;color:#928b7f;margin:0 0 15px}
+.shop-controls{margin-bottom:18px}
+.mobile-menu-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:650px){
+ .site-header{display:grid;grid-template-columns:36px 1fr auto;gap:7px}
+ .mobile-menu-toggle{display:grid;place-items:center}
+ .brand{gap:8px;justify-self:start}
+ .brand-type{font-size:7px;letter-spacing:1px}
+ .brand-type small{font-size:5.5px;letter-spacing:.7px}
+ .header-actions{gap:12px}
+ .header-actions .cart-link{gap:4px}
+ .header-actions .cart-link svg{width:18px;height:18px}
+ .mobile-nav{position:absolute;display:flex;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 12px 22px rgba(40,32,20,.09);padding:8px 20px 14px;z-index:40}
+ .mobile-nav a{padding:15px 4px;border-bottom:1px solid #f1eee8;font-size:12px;color:#514b41}
+ .mobile-nav a:last-child{border-bottom:0}
+ .shop-tools-row{align-items:stretch;flex-direction:column;gap:12px}
+ .product-search{width:100%;min-height:45px}
+ .sort-control{align-self:flex-end}
+}
