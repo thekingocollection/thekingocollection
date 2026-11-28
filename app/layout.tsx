@@ -11,7 +11,9 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'The Kingo Collection',
     description: 'Thoughtful gifts, made personal.',
-    type: 'website',\n    url: 'https://thekingocollection.vercel.app',\n    siteName: 'The Kingo Collection'
+    type: 'website',
+    url: 'https://thekingocollection.vercel.app',
+    siteName: 'The Kingo Collection'
   }
 };
 
@@ -20,7 +22,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en">
       <body>
         <StoreProvider>
-          <SiteHeader />\n          <MetaPixel/>
+          <SiteHeader />
+          <MetaPixel/>
           {children}
         </StoreProvider>
       </body>
