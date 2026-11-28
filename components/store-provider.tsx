@@ -20,8 +20,8 @@ type StoreContextValue = {
   orders: StoreOrder[];
   ready: boolean;
   addToCart: (productId: string, quantity?: number, personalization?: string) => void;
-  updateQuantity: (productId: string, quantity: number) => void;
-  removeFromCart: (productId: string) => void;
+  updateQuantity: (productId: string, quantity: number, personalization?: string) => void;
+  removeFromCart: (productId: string, personalization?: string) => void;
   clearCart: () => void;
   createOrder: (items: CartLine[], total: number) => StoreOrder;
   setProducts: (products: Product[]) => void;
@@ -72,10 +72,12 @@ export function StoreProvider({ children }: Readonly<{ children: React.ReactNode
       return [...current, { productId, quantity, personalization }];
     });
   }, []);
-  const updateQuantity = useCallback((productId: string, quantity: number) => {
-    setCart(current => quantity < 1 ? current.filter(line => line.productId !== productId) : current.map(line => line.productId === productId ? { ...line, quantity } : line));
+  const updateQuantity = useCallback((productId: string, quantity: number, personalization = '') => {
+    setCart(current => quantity < 1
+      ? current.filter(line => !(line.productId === productId && (line.personalization || '') === personalization))
+      : current.map(line => line.productId === productId && (line.personalization || '') === personalization ? { ...line, quantity } : line));
   }, []);
-  const removeFromCart = useCallback((productId: string) => setCart(current => current.filter(line => line.productId !== productId)), []);
+  const removeFromCart = useCallback((productId: string, personalization = '') => setCart(current => current.filter(line => !(line.productId === productId && (line.personalization || '') === personalization))), []);
   const clearCart = useCallback(() => setCart([]), []);
   const createOrder = useCallback((items: CartLine[], total: number) => {
     const order: StoreOrder = { id: `KG-${Date.now().toString(36).toUpperCase()}`, createdAt: new Date().toISOString(), items, total, status: 'Draft' };
