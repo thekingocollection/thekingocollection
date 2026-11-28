@@ -4,7 +4,8 @@ import { requireAdmin } from '@/lib/supabase/admin';
 
 export const runtime = 'nodejs';
 
-export async function GET() {
+export async function GET(request: NextRequest) {
+  if (!await requireAdmin(request)) return NextResponse.json({ error: 'Admin access required.' }, { status: 401 });
   try {
     const { data, error } = await getSupabaseAdmin().from('products').select('*').order('created_at', { ascending: false });
     if (error) throw error;
