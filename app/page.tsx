@@ -1,56 +1,28 @@
-import { Heart, Instagram, MessageCircle } from 'lucide-react';
+import { Heart, Instagram, MessageCircle, PackageCheck, Palette, Sparkles, Truck, Gift, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { Storefront } from '@/components/storefront';
 
+const categories = [
+  ['Embroidery Hoops','Hand-stitched memories','https://images.unsplash.com/photo-1590736969955-71cc94901144?auto=format&fit=crop&w=800&q=85'],
+  ['Photo Frames','Your moments, beautifully framed','https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=85'],
+  ['Wedding Gifts','Made for forever moments','https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=85'],
+  ['Anniversary Gifts','Celebrate your story','https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=800&q=85'],
+  ['Birthday Gifts','A little joy, made personal','https://images.unsplash.com/photo-1530103862676-de8c9de9bfd7?auto=format&fit=crop&w=800&q=85']
+];
 export default function HomePage() {
-  return (
-    <>
-      <main>
-        <section className="hero">
-          <div className="hero-copy">
-            <span className="eyebrow"><span className="eyebrow-line" /> MADE WITH MEANING</span>
-            <h1>Little things.<br /><em>Lasting</em> memories.</h1>
-            <p>Handmade keepsakes and thoughtful gifts, with customization available for your special moments.</p>
-            <a className="button button-dark" href="#shop">Explore the collection <span aria-hidden="true">↗</span></a>
-            <div className="hero-note"><Heart size={15} strokeWidth={1.5} /> Made slowly, gifted wholeheartedly</div>
-          </div>
-          <div className="hero-art" role="img" aria-label="A thoughtful gift wrapped with a golden ribbon">
-            <div className="hero-image" />
-            <div className="hero-stamp"><span>THE ART<br />OF GIVING</span><span className="stamp-star">✳</span></div>
-            <div className="hero-caption">A LITTLE JOY, WRAPPED BY HAND</div>
-          </div>
-          <div className="hero-side-label">THE KINGO COLLECTION — EST. WITH LOVE</div>
-        </section>
-
-        <section className="promise-strip" aria-label="Our promises">
-          <span>✳ HANDMADE WITH CARE</span><span>✳ CUSTOMIZE AVAILABLE</span><span>✳ MADE TO BE REMEMBERED</span>
-        </section>
-
-        <Storefront />
-
-        <section className="story-section" id="our-story">
-          <div className="story-image" role="img" aria-label="Handcrafted floral keepsake" />
-          <div className="story-copy">
-            <span className="eyebrow">A NOTE FROM OUR LITTLE STUDIO</span>
-            <h2>More than a gift.<br /><em>A feeling.</em></h2>
-            <p>We believe the best presents say, “I thought of you.” Each piece in our collection is made to bring a little more meaning to birthdays, milestones, and ordinary Tuesdays.</p>
-            <a className="text-link" href="#shop">Find their something special <span>→</span></a>
-          </div>
-        </section>
-
-        <section className="closing-cta">
-          <span className="eyebrow">MADE FOR YOUR MOMENT</span>
-          <h2>Make it <em>theirs.</em></h2>
-          <p>Tell us the name, date, or little detail that makes it personal.</p>
-          <a className="button button-dark" href="#shop">Shop personalized gifts <span aria-hidden="true">↗</span></a>
-        </section>
-      </main>
-      <footer className="site-footer">
-        <div className="footer-brand"><span className="brand-mark">K</span><span>THE KINGO COLLECTION<small>THOUGHTFUL GIFTS, MADE PERSONAL</small></span></div>
-        <p>Made with care, for the ones you love.</p>
-        <div className="footer-links"><a href="mailto:thekingocollection@gmail.com"><MessageCircle size={16} /> Contact</a><a href="https://www.instagram.com/thekingocollection/" target="_blank" rel="noreferrer"><Instagram size={16} /> Instagram</a><a href="https://wa.me/918260240499" target="_blank" rel="noreferrer"><MessageCircle size={15} /> WhatsApp</a></div>
-        <div className="copyright">© {new Date().getFullYear()} The Kingo Collection. All rights reserved. <Link href="/admin">Store admin</Link></div>
-      </footer>
-    </>
-  );
+ return <>
+  <main>
+   <section className="hero"><div className="hero-copy"><span className="eyebrow"><span className="eyebrow-line"/> GIFTS THAT TELL YOUR STORY</span><h1>Make every<br/><em>moment</em> special.</h1><p>Beautifully handcrafted gifts, customized with your memories. Thoughtful keepsakes for the people who make life special.</p><div className="hero-actions"><a className="button button-dark" href="#shop">Explore collection <span>↗</span></a><a className="button button-outline" href="#customize">Customize your gift</a></div><div className="hero-note"><Heart size={15}/> Handmade with love, gifted with meaning.</div></div><div className="hero-art" role="img" aria-label="Thoughtfully wrapped handmade gifts"><div className="hero-image"/><div className="hero-stamp"><span>MADE<br/>WITH LOVE</span><span className="stamp-star">✳</span></div><div className="hero-caption">HANDCRAFTED · MADE PERSONAL</div></div><div className="hero-side-label">THE KINGO COLLECTION · INDIA</div></section>
+   <section className="promise-strip"><span>✳ HANDMADE WITH LOVE</span><span>✳ CUSTOMIZATION AVAILABLE</span><span>✳ THOUGHTFUL PACKAGING</span></section>
+   <section className="category-section"><div className="section-heading"><div><span className="eyebrow">FIND THE PERFECT GIFT</span><h2>Shop by <em>occasion.</em></h2></div><p>A little something for every special moment.</p></div><div className="category-tiles">{categories.map(([title,desc,img])=><a className="category-tile" href="#shop" key={title}><img src={img} alt="" loading="lazy"/><span className="category-tile-shade"/><span className="category-tile-copy"><strong>{title}</strong><small>{desc}</small><i>Explore <ArrowRight size={13}/></i></span></a>)}<a className="category-tile category-tile-custom" href="#customize"><span className="category-custom-icon"><Sparkles size={27}/></span><span className="category-tile-copy"><strong>Your idea, our craft</strong><small>Have something special in mind?</small><i>Start customizing <ArrowRight size={13}/></i></span></a></div></section>
+   <Storefront/>
+   <section className="customize-feature" id="customize"><div className="customize-feature-image" role="img" aria-label="Handmade gift inspiration"/><div className="customize-feature-copy"><span className="eyebrow">A GIFT AS UNIQUE AS THEY ARE</span><h2>Your story.<br/><em>Made by hand.</em></h2><p>Choose a gift, share the names, date, colours or photo that matter to you, and tell us the little details. We’ll use your notes to prepare your custom order.</p><ul><li>✓ Add names, dates and a personal message</li><li>✓ Choose preferred size, colour and design</li><li>✓ Share a reference photo or inspiration</li></ul><a className="button button-dark" href="#shop">Choose a gift <span>↗</span></a></div></section>
+   <section className="why-section"><div className="section-heading centered-heading"><div><span className="eyebrow">THE TKC PROMISE</span><h2>Little details. <em>Big meaning.</em></h2></div></div><div className="why-grid"><article><Heart/><h3>Handmade with love</h3><p>Thoughtful craft and attention in every piece.</p></article><article><Palette/><h3>Customized designs</h3><p>Names, dates, colours and details that make it yours.</p></article><article><Sparkles/><h3>Premium finishing</h3><p>A polished keepsake made to be treasured.</p></article><article><PackageCheck/><h3>Thoughtful packaging</h3><p>Prepared with care, ready for a meaningful moment.</p></article></div></section>
+   <section className="how-section"><div className="section-heading centered-heading"><div><span className="eyebrow">A SIMPLE, THOUGHTFUL PROCESS</span><h2>How it <em>works.</em></h2></div></div><div className="how-grid"><article><b>01</b><Gift/><h3>Choose product</h3><p>Explore the collection and select the piece you love.</p></article><article><b>02</b><Palette/><h3>Customize</h3><p>Add your names, date, colour, photo and special notes.</p></article><article><b>03</b><MessageCircle/><h3>Place order</h3><p>Continue to checkout or send your custom request on WhatsApp.</p></article><article><b>04</b><Truck/><h3>Receive your gift</h3><p>We prepare your keepsake with care for its journey to you.</p></article></div></section>
+   <section className="story-section" id="our-story"><div className="story-image" role="img" aria-label="Handcrafted floral keepsake"/><div className="story-copy"><span className="eyebrow">A NOTE FROM OUR LITTLE STUDIO</span><h2>More than a gift.<br/><em>A feeling.</em></h2><p>At The Kingo Collection, we believe the most memorable gifts carry a piece of someone’s story. We create handmade keepsakes and personalized gifts for moments you never want to forget.</p><a className="text-link" href="#shop">Find something special <span>→</span></a></div></section>
+   <section className="instagram-section"><div><span className="eyebrow">FOLLOW OUR LITTLE STUDIO</span><h2>Find us on <em>Instagram.</em></h2><p>Discover handmade details, gift ideas and moments from The Kingo Collection.</p><a className="text-link" href="https://www.instagram.com/thekingocollection/" target="_blank" rel="noreferrer"><Instagram size={16}/> @thekingocollection <ArrowRight size={14}/></a></div><div className="instagram-visuals"><img src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=500&q=80" alt="Gift inspiration" loading="lazy"/><img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=500&q=80" alt="Floral inspiration" loading="lazy"/><img src="https://images.unsplash.com/photo-1530103862676-de8c9de9bfd7?auto=format&fit=crop&w=500&q=80" alt="Celebration inspiration" loading="lazy"/></div></section>
+   <section className="closing-cta"><span className="eyebrow">HAVE A SPECIAL IDEA?</span><h2>Let’s make it <em>meaningful.</em></h2><p>Tell us what you have in mind. We’d love to help you create a gift worth remembering.</p><a className="button button-dark" href="https://wa.me/918260240499?text=Hello%20The%20Kingo%20Collection%2C%20I%20would%20like%20to%20customize%20a%20gift." target="_blank" rel="noreferrer"><MessageCircle size={16}/> Chat on WhatsApp</a></section>
+  </main>
+  <footer className="site-footer"><div className="footer-brand"><span className="brand-mark">K</span><span>THE KINGO COLLECTION<small>GIFTS THAT TELL YOUR STORY</small></span></div><p>Handmade with love. Gifted with meaning.</p><div className="footer-links"><a href="mailto:thekingocollection@gmail.com">Email us</a><a href="https://www.instagram.com/thekingocollection/" target="_blank" rel="noreferrer"><Instagram size={16}/> Instagram</a><a href="https://wa.me/918260240499" target="_blank" rel="noreferrer"><MessageCircle size={15}/> WhatsApp</a></div><div className="footer-bottom-links"><Link href="/#shop">Shop</Link><Link href="/cart">Shopping bag</Link><a href="mailto:thekingocollection@gmail.com?subject=TKC%20Shipping%20Policy">Shipping & returns</a><a href="mailto:thekingocollection@gmail.com?subject=TKC%20Privacy%20Policy">Privacy</a><a href="mailto:thekingocollection@gmail.com?subject=TKC%20Terms">Terms</a></div><div className="copyright">© {new Date().getFullYear()} The Kingo Collection. All rights reserved. <Link href="/studio">Store admin</Link></div></footer>
+ </>;
 }
