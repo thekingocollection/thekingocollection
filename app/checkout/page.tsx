@@ -19,8 +19,8 @@ export default function CheckoutPage() {
   const { cart, products, clearCart } = useStore();
   const [form, setForm] = useState({ customerName:'', phone:'', address:'', pincode:'', city:'', state:'', note:'' });
   const [busy,setBusy]=useState(false); const [error,setError]=useState('');
-  const lines=useMemo(()=>cart.map(line=>({productId:line.productId,quantity:line.quantity,personalization:line.personalization??'',product:products.find(p=>p.id===line.productId)})).filter(line=>line.product),[cart,products]);
-  const total=lines.reduce((sum,line)=>sum+line.product!.price*line.quantity,0);
+  const lines=useMemo(()=>cart.map(line=>{const product=products.find(p=>p.id===line.productId);let detail:any={};try{detail=JSON.parse(line.personalization||'{}')}catch{}const extras:Record<string,number>={Standard:0,'5 inch':0,'8 inch':0,'10 inch':100,'12 inch':250};const unitPrice=(product?.price||0)+(extras[detail.size||'Standard']??0)+(detail.giftWrap?99:0);return {...line,product,detail,unitPrice};}).filter(line=>line.product),[cart,products]);
+  const total=lines.reduce((sum,line)=>sum+line.unitPrice*line.quantity,0);
   async function pay(event:FormEvent){
     event.preventDefault();setBusy(true);setError('');
     try {
@@ -66,7 +66,7 @@ export default function CheckoutPage() {
         <button className="button button-dark" disabled={busy}>{busy?'Please wait…':'Place order & pay securely'}</button>
         <p className="checkout-safe"><ShieldCheck size={15}/> Payment confirmation is verified securely on our server.</p>
       </form>
-      <aside className="order-summary"><span className="eyebrow">YOUR ORDER</span>{lines.map(line=><div className="summary-row" key={line.productId}><span>{line.product!.name} × {line.quantity}</span><strong>{formatPrice(line.product!.price*line.quantity)}</strong></div>)}<div className="summary-row"><span>Total</span><strong>{formatPrice(total)}</strong></div><p className="shipping-note">Delivery fee is not included unless shown at checkout. We will confirm delivery availability for your PIN code.</p></aside>
+      <aside className="order-summary"><span className="eyebrow">YOUR ORDER</span>{lines.map(line=><div className="summary-row" key={line.productId}><span>{line.product!.name} × {line.quantity}</span><strong>{formatPrice(line.unitPrice*line.quantity)}</strong></div>)}<div className="summary-row"><span>Total</span><strong>{formatPrice(total)}</strong></div><p className="shipping-note">Delivery fee is not included unless shown at checkout. We will confirm delivery availability for your PIN code.</p></aside>
     </div>
   </main>;
 }
