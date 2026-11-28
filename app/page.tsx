@@ -10,7 +10,7 @@ export default function HomePage() {
           <div className="hero-copy">
             <span className="eyebrow"><span className="eyebrow-line" /> MADE WITH MEANING</span>
             <h1>Little things.<br /><em>Lasting</em> memories.</h1>
-            <p>Handmade keepsakes and thoughtful gifts, personalized just for your favorite people.</p>
+            <p>Handmade keepsakes and thoughtful gifts, with customization available for your special moments.</p>
             <a className="button button-dark" href="#shop">Explore the collection <span aria-hidden="true">↗</span></a>
             <div className="hero-note"><Heart size={15} strokeWidth={1.5} /> Made slowly, gifted wholeheartedly</div>
           </div>
@@ -23,12 +23,12 @@ export default function HomePage() {
         </section>
 
         <section className="promise-strip" aria-label="Our promises">
-          <span>✳ HANDMADE WITH CARE</span><span>✳ PERSONALIZED FOR YOU</span><span>✳ MADE TO BE REMEMBERED</span>
+          <span>✳ HANDMADE WITH CARE</span><span>✳ CUSTOMIZE AVAILABLE</span><span>✳ MADE TO BE REMEMBERED</span>
         </section>
 
         <Storefront />
 
-        <section className="story-section">
+        <section className="story-section" id="our-story">
           <div className="story-image" role="img" aria-label="Handcrafted floral keepsake" />
           <div className="story-copy">
             <span className="eyebrow">A NOTE FROM OUR LITTLE STUDIO</span>
@@ -48,7 +48,7 @@ export default function HomePage() {
       <footer className="site-footer">
         <div className="footer-brand"><span className="brand-mark">K</span><span>THE KINGO COLLECTION<small>THOUGHTFUL GIFTS, MADE PERSONAL</small></span></div>
         <p>Made with care, for the ones you love.</p>
-        <div className="footer-links"><a href="mailto:hello@thekingocollection.com"><MessageCircle size={16} /> Contact</a><a href="#shop"><Instagram size={16} /> Instagram</a><span><MapPin size={15} /> Made with love</span></div>
+        <div className="footer-links"><a href="mailto:thekingocollection@gmail.com"><MessageCircle size={16} /> Contact</a><a href="https://www.instagram.com/thekingocollection/" target="_blank" rel="noreferrer"><Instagram size={16} /> Instagram</a><a href="https://wa.me/918260240499" target="_blank" rel="noreferrer"><MessageCircle size={15} /> WhatsApp</a></div>
         <div className="copyright">© {new Date().getFullYear()} The Kingo Collection. All rights reserved. <Link href="/admin">Store admin</Link></div>
       </footer>
     </>
