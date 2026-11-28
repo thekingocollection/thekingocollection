@@ -1,21 +1,26 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ShoppingBag, UserRound } from 'lucide-react';
+import { ShoppingBag, UserRound, Menu, X } from 'lucide-react';
 import { useStore } from '@/components/store-provider';
 
 export function SiteHeader() {
   const { cart } = useStore();
   const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
   const count = cart.reduce((total, item) => total + item.quantity, 0);
+  const closeMenu = () => setMenuOpen(false);
   return (
     <>
-      <div className="announcement">A LITTLE SOMETHING, MADE JUST FOR THEM <span>✳</span> PERSONALIZED WITH LOVE</div>
+      <div className="announcement">HANDMADE WITH CARE <span>✳</span> CUSTOMIZE AVAILABLE</div>
       <header className="site-header">
-        <Link className="brand" href="/" aria-label="The Kingo Collection home"><span className="brand-mark">K</span><span className="brand-type">THE KINGO COLLECTION<small>THOUGHTFUL GIFTS, MADE PERSONAL</small></span></Link>
-        <nav className="desktop-nav" aria-label="Main navigation"><Link className={pathname === '/' ? 'nav-active' : ''} href="/#shop">Shop all</Link><Link href="/#shop">Personalized</Link><Link href="/#our-story">Our story</Link></nav>
-        <Link className="cart-link" href="/login" aria-label="Customer account"><UserRound size={18}/><span>Account</span></Link><Link className="cart-link" href="/cart" aria-label={`Shopping bag, ${count} items`}><ShoppingBag size={19} strokeWidth={1.6} /><span>Bag</span>{count > 0 && <b>{count}</b>}</Link>
+        <button className="mobile-menu-toggle" type="button" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={21}/> : <Menu size={21}/>}</button>
+        <Link className="brand" href="/" aria-label="The Kingo Collection home" onClick={closeMenu}><span className="brand-mark">K</span><span className="brand-type">THE KINGO COLLECTION<small>THOUGHTFUL GIFTS, MADE PERSONAL</small></span></Link>
+        <nav className="desktop-nav" aria-label="Main navigation"><Link className={pathname === '/' ? 'nav-active' : ''} href="/#shop">Shop all</Link><Link href="/#shop">Customize</Link><Link href="/#our-story">Our story</Link></nav>
+        <div className="header-actions"><Link className="cart-link" href="/login" aria-label="Customer account"><UserRound size={18}/><span>Account</span></Link><Link className="cart-link" href="/cart" aria-label={`Shopping bag, ${count} items`}><ShoppingBag size={19} strokeWidth={1.6} /><span>Bag</span>{count > 0 && <b>{count}</b>}</Link></div>
+        {menuOpen && <nav className="mobile-nav" aria-label="Mobile navigation"><Link href="/#shop" onClick={closeMenu}>Shop all gifts</Link><Link href="/#shop" onClick={closeMenu}>Customize a gift</Link><Link href="/#our-story" onClick={closeMenu}>Our story</Link><Link href="/login" onClick={closeMenu}>My account</Link></nav>}
       </header>
     </>
   );
