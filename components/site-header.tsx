@@ -12,6 +12,7 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const count = cart.reduce((total, item) => total + item.quantity, 0);
   const closeMenu = () => setMenuOpen(false);
+  if (pathname.startsWith('/studio')) return null;
   return (
     <>
       <div className="announcement">HANDCRAFTED WITH LOVE <span>✳</span> CUSTOMIZATION AVAILABLE</div>
