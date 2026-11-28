@@ -41,10 +41,9 @@ export default function ProductPage() {
 
   if (!product) return <main className="page-shell not-found"><span className="eyebrow">A LITTLE DETOUR</span><h1>We couldn't find <em>that gift.</em></h1><p>It may have been moved or is no longer available.</p><Link href="/#shop" className="button button-dark">Back to the collection <span>↗</span></Link></main>;
 
-  const hasCustomDetails = product.personalization || true;
   function addCustomizedProduct() {
     const customization = JSON.stringify({ name: details.name, date: details.date, color: details.color, size: details.size, instructions: details.instructions, photoUrl });
-    addToCart(product.id, 1, hasCustomDetails ? customization : '');
+    addToCart(product.id, 1, customization);
     setAdded(true);
     window.setTimeout(() => setAdded(false), 2200);
   }
