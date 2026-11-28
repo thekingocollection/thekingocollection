@@ -349,3 +349,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(prefers-reduced-motion:reduce){
   .tkc-admin *,.tkc-admin *::before,.tkc-admin *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
+
+/* Admin product image upload */
+.tkc-product-form input[type="file"]{width:100%;padding:13px;border:1px dashed #c9a227;border-radius:12px;background:#fffaf0;color:#292929;cursor:pointer}
+.tkc-product-form label>small{display:block;margin-top:7px;color:#777;font-size:12px}
+.tkc-upload-preview{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px;padding:12px;border:1px solid #eadfcc;border-radius:12px;background:#fff}
+.tkc-upload-preview img{width:110px;height:110px;object-fit:cover;border-radius:9px;border:1px solid #eadfcc}
