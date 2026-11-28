@@ -311,7 +311,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .tkc-search{border-color:var(--adm-line);background:#fff;border-radius:3px}
 .tkc-search:focus-within{border-color:var(--adm-gold);box-shadow:0 0 0 3px rgba(201,162,39,.12)}
 .tkc-product-form label{color:#62584B}
-.tkc-product-form input:not([type="checkbox"])],.tkc-product-form textarea{
+.tkc-product-form input:not([type="checkbox"]),.tkc-product-form textarea{
   border-color:var(--adm-line);border-radius:3px;color:var(--adm-ink)
 }
 .tkc-product-form input:focus,.tkc-product-form textarea:focus{border-color:var(--adm-gold);box-shadow:0 0 0 3px rgba(201,162,39,.1)}
