@@ -1,0 +1,6 @@
+import { NextRequest,NextResponse } from 'next/server';
+import { getSupabaseAdmin } from '@/lib/supabase/server';
+import { requireAdmin } from '@/lib/supabase/admin';
+export const runtime='nodejs';
+export async function GET(request:NextRequest){if(!await requireAdmin(request))return NextResponse.json({error:'Admin access required.'},{status:401});try{const {data,error}=await getSupabaseAdmin().from('reviews').select('*').order('created_at',{ascending:false}).limit(200);if(error)throw error;return NextResponse.json({reviews:data||[]});}catch(error){console.error(error);return NextResponse.json({error:'Unable to load reviews.'},{status:500});}}
+export async function PATCH(request:NextRequest){if(!await requireAdmin(request))return NextResponse.json({error:'Admin access required.'},{status:401});try{const {id,approved}=await request.json();if(!id||typeof approved!=='boolean')return NextResponse.json({error:'Review ID and approval status are required.'},{status:400});const {data,error}=await getSupabaseAdmin().from('reviews').update({approved}).eq('id',id).select('*').single();if(error)throw error;return NextResponse.json({review:data});}catch(error){console.error(error);return NextResponse.json({error:'Unable to update review.'},{status:500});}}
