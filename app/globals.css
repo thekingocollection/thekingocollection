@@ -202,3 +202,150 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:1100px){.tkc-sidebar{width:225px}.tkc-main{margin-left:225px}.tkc-content{padding:28px 24px}.tkc-topbar{padding:0 24px}.tkc-metrics{gap:10px}.tkc-metric{padding:15px}}
 @media(max-width:760px){.tkc-sidebar{transform:translateX(-100%);transition:transform .25s ease;box-shadow:none}.tkc-sidebar.open{transform:translateX(0);box-shadow:15px 0 50px #21190f22}.tkc-close{display:block}.tkc-main{margin-left:0}.tkc-menu{display:grid;place-items:center;border:0;background:none;color:#746b5c;padding:5px;margin-right:10px}.tkc-topbar{height:59px;padding:0 15px;justify-content:flex-start}.tkc-breadcrumb{flex:1}.tkc-top-actions{gap:6px}.tkc-top-date{display:none}.tkc-top-actions>a{font-size:0;gap:0}.tkc-top-actions>a svg{width:17px}.tkc-content{padding:25px 15px}.tkc-page-head h1{font-size:28px}.tkc-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tkc-metric{padding:13px}.tkc-metric>strong{font-size:23px}.tkc-dashboard-grid{grid-template-columns:1fr}.tkc-panel{padding:15px}.tkc-product-form{grid-template-columns:1fr}.tkc-product-form .wide{grid-column:auto}.tkc-footer{flex-wrap:wrap}.tkc-custom-card{flex-direction:column}.tkc-report-grid{grid-template-columns:1fr}}
 @media(max-width:420px){.tkc-top-actions>a{display:none}.tkc-page-head{align-items:flex-start;gap:8px}.tkc-page-head>.tkc-primary{padding:0 9px;font-size:9px}.tkc-login-card{padding:27px 22px}.tkc-metric-top{font-size:8px}.tkc-metric-top i{width:27px;height:27px}.tkc-chart{gap:5px}.tkc-bar-col>b{font-size:7px}}
+
+
+/* TKC ADMIN — permanent Burgundy + Cream Luxury design system */
+.tkc-admin{
+  --adm-burgundy:#7A1F3D;
+  --adm-cream:#FFF7EA;
+  --adm-card:#FFFFFF;
+  --adm-gold:#C9A227;
+  --adm-ink:#292929;
+  --adm-muted:#777777;
+  --adm-line:#EADFCC;
+  background:var(--adm-cream);
+  color:var(--adm-ink);
+}
+.tkc-sidebar{
+  background:var(--adm-burgundy);
+  color:#fff;
+  border-right:1px solid #64172f;
+  box-shadow:5px 0 24px rgba(65,20,37,.08);
+}
+.tkc-brand{border-bottom-color:rgba(255,255,255,.17)}
+.tkc-brand .tkc-monogram,.tkc-sidebar .tkc-monogram{
+  border-color:var(--adm-gold);
+  color:#F4D77C;
+}
+.tkc-brand b{color:#fff}
+.tkc-brand small{color:#E8C9D3}
+.tkc-close{color:#fff}
+.tkc-store-pill{
+  background:rgba(255,255,255,.09);
+  border-color:rgba(255,255,255,.16);
+  color:#F9EAF0;
+}
+.tkc-store-pill>span:last-child{color:#F4D77C}
+.tkc-live-dot{background:#A8D5A2;box-shadow:0 0 0 3px rgba(168,213,162,.18)}
+.tkc-nav-group>small{color:#E0B9C6}
+.tkc-nav-group button{color:#F8E9EE}
+.tkc-nav-group button svg{color:#F2DDE4}
+.tkc-nav-group button:hover{
+  background:rgba(255,255,255,.12);
+  color:#fff;
+}
+.tkc-nav-group button.active{
+  background:#FFF7EA;
+  color:var(--adm-burgundy);
+  font-weight:700;
+  box-shadow:inset 3px 0 0 var(--adm-gold);
+}
+.tkc-nav-group button.active svg{color:var(--adm-burgundy)}
+.tkc-nav-group button i{background:#F4DDE5;color:var(--adm-burgundy)}
+.tkc-sidebar-bottom{border-top-color:rgba(255,255,255,.18)}
+.tkc-user-avatar{background:#FFF7EA;color:var(--adm-burgundy)}
+.tkc-user-copy b{color:#fff}
+.tkc-user-copy small{color:#E8C9D3}
+.tkc-sidebar-bottom button{color:#F7E8ED}
+.tkc-main{background:var(--adm-cream)}
+.tkc-topbar{
+  background:rgba(255,255,255,.96);
+  border-bottom-color:var(--adm-line);
+  box-shadow:0 3px 16px rgba(80,48,32,.035);
+  backdrop-filter:blur(12px);
+}
+.tkc-breadcrumb{color:var(--adm-burgundy);font-weight:600}
+.tkc-breadcrumb span{color:#C8B79C}
+.tkc-top-actions>a{color:var(--adm-burgundy)}
+.tkc-top-actions button{color:var(--adm-burgundy)}
+.tkc-content{background:var(--adm-cream)}
+.tkc-kicker{color:var(--adm-burgundy)}
+.tkc-page-head h1,.tkc-panel-head h2,.tkc-panel>h2{color:var(--adm-burgundy)}
+.tkc-page-head p,.tkc-panel-head p{color:var(--adm-muted)}
+.tkc-primary{
+  background:var(--adm-gold);
+  color:#2B2418;
+  border:1px solid #B58D1C;
+  border-radius:3px;
+  font-weight:700;
+  box-shadow:0 4px 12px rgba(201,162,39,.16);
+}
+.tkc-primary:hover{background:#B58D1C;color:#fff;box-shadow:0 7px 18px rgba(122,31,61,.16)}
+.tkc-outline{border-color:var(--adm-line);color:var(--adm-burgundy);border-radius:3px}
+.tkc-outline:hover{border-color:var(--adm-burgundy);background:#FFF7EA}
+.tkc-metric,.tkc-panel{
+  background:var(--adm-card);
+  border-color:var(--adm-line);
+  border-radius:5px;
+  box-shadow:0 5px 20px rgba(73,48,30,.045);
+}
+.tkc-metric-top{color:var(--adm-muted)}
+.tkc-metric-top i{background:#FBF1D9;color:var(--adm-burgundy);border-radius:4px}
+.tkc-metric>strong{color:var(--adm-burgundy)}
+.tkc-metric>small{color:var(--adm-muted)}
+.tkc-tag,.tkc-count{background:#FBF1D9;color:var(--adm-burgundy)}
+.tkc-chart{border-radius:4px}
+.tkc-bar-track{background:#F6EEDF;border-radius:3px}
+.tkc-bar-track i{background:linear-gradient(0deg,#7A1F3D,#C9A227);border-radius:3px 3px 0 0}
+.tkc-summary-row{border-bottom-color:#F2E8D8;color:var(--adm-muted)}
+.tkc-summary-row>b{color:var(--adm-ink)}
+.tkc-text-button{color:var(--adm-burgundy)}
+.tkc-table{border:1px solid var(--adm-line);border-radius:4px}
+.tkc-table th{background:#F8EFE1;color:#806B50}
+.tkc-table td{border-bottom-color:#F1E8DA;color:#5C554D}
+.tkc-table td>b,.tkc-product-cell b{color:var(--adm-ink)}
+.tkc-pill.paid{background:#EDF5ED;color:#47744B}
+.tkc-pill.pending{background:#FBF1D9;color:#86661A}
+.tkc-select,.tkc-icon-button{border-color:var(--adm-line);border-radius:3px}
+.tkc-icon-button{color:var(--adm-burgundy)}
+.tkc-search{border-color:var(--adm-line);background:#fff;border-radius:3px}
+.tkc-search:focus-within{border-color:var(--adm-gold);box-shadow:0 0 0 3px rgba(201,162,39,.12)}
+.tkc-product-form label{color:#62584B}
+.tkc-product-form input:not([type=checkbox)],.tkc-product-form textarea{
+  border-color:var(--adm-line);border-radius:3px;color:var(--adm-ink)
+}
+.tkc-product-form input:focus,.tkc-product-form textarea:focus{border-color:var(--adm-gold);box-shadow:0 0 0 3px rgba(201,162,39,.1)}
+.tkc-product-form .tkc-check input{accent-color:var(--adm-burgundy)}
+.tkc-custom-card,.tkc-report-grid button{border-color:var(--adm-line);border-radius:4px;background:#fff}
+.tkc-custom-card p span{background:#FBF5E9}
+.tkc-custom-card a,.tkc-whatsapp{color:var(--adm-burgundy)}
+.tkc-report-grid button{transition:transform .2s,box-shadow .2s,border-color .2s}
+.tkc-report-grid button:hover{transform:translateY(-2px);border-color:#D7C18B;box-shadow:0 8px 20px rgba(73,48,30,.07)}
+.tkc-report-grid button>b{color:var(--adm-burgundy)}
+.tkc-coming-icon{border-color:#E6D4A5;color:var(--adm-burgundy);background:#fff;border-radius:4px}
+.tkc-coming h2{color:var(--adm-burgundy)}
+.tkc-coming>p,.tkc-muted{color:var(--adm-muted)}
+.tkc-footer{color:#887D6D}
+.tkc-login{background:linear-gradient(135deg,#FFF7EA 0%,#F5EBDD 100%)}
+.tkc-login-card{border-color:var(--adm-line);border-radius:6px;box-shadow:0 20px 65px rgba(76,31,45,.09)}
+.tkc-login-card>.tkc-monogram{border-color:var(--adm-gold);color:var(--adm-burgundy)}
+.tkc-login-card>.tkc-kicker{color:var(--adm-burgundy)}
+.tkc-login-card h1 em{color:var(--adm-burgundy)}
+.tkc-login-card input{border-color:var(--adm-line);border-radius:3px}
+.tkc-login-card input:focus{border-color:var(--adm-gold);box-shadow:0 0 0 3px rgba(201,162,39,.1)}
+.tkc-login-card>small svg{color:var(--adm-burgundy)}
+.tkc-alert.error{background:#FFF1EF;border-color:#F0D4D0;color:#963F38}
+.tkc-alert.success{background:#EEF6ED;border-color:#D9E8D5;color:#47744B}
+.tkc-alert.warning{background:#FBF1D9;border-color:#EADFCC;color:#80621D}
+.tkc-admin button,.tkc-admin a,.tkc-admin input,.tkc-admin select,.tkc-admin textarea{transition:background-color .2s,color .2s,border-color .2s,box-shadow .2s,transform .2s}
+.tkc-admin button:focus-visible,.tkc-admin a:focus-visible,.tkc-admin input:focus-visible,.tkc-admin select:focus-visible,.tkc-admin textarea:focus-visible{
+  outline:2px solid var(--adm-gold);outline-offset:2px
+}
+@media(max-width:760px){
+  .tkc-sidebar{box-shadow:15px 0 50px rgba(54,18,32,.24)}
+  .tkc-topbar{background:rgba(255,255,255,.98)}
+  .tkc-menu{color:var(--adm-burgundy)}
+}
+@media(prefers-reduced-motion:reduce){
+  .tkc-admin *,.tkc-admin *::before,.tkc-admin *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
