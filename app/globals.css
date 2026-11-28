@@ -115,3 +115,58 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .order-reference span{font-size:9px;letter-spacing:1.5px;color:#8b806e}
 .order-reference strong{font-size:13px;overflow-wrap:anywhere}
 .order-success-card .order-next-step{display:flex;align-items:center;justify-content:center;gap:8px}
+
+
+/* TKC premium storefront sections */
+:root{--gold:#C9A227;--burgundy:#7A1F3D;--cream:#FFF7EA}
+.announcement{background:var(--burgundy)}
+.hero{background:linear-gradient(110deg,#fff 0%,#fff 54%,#fff7ea 100%)}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.button-outline{border:1px solid #d8c89f;color:#665735;background:#fff}
+.category-section{padding:78px 8.3% 28px}
+.category-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.category-tile{height:220px;position:relative;overflow:hidden;background:#f4eee3;display:flex;align-items:flex-end;color:#fff}
+.category-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.category-tile:hover img{transform:scale(1.045)}
+.category-tile-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(24,20,16,.72),rgba(24,20,16,.04) 75%)}
+.category-tile-copy{position:relative;z-index:1;padding:20px;display:flex;flex-direction:column;gap:6px}
+.category-tile-copy strong{font:400 22px var(--serif)}
+.category-tile-copy small{font-size:10px;color:#f1e9dc}
+.category-tile-copy i{font-style:normal;display:flex;align-items:center;gap:5px;font-size:9px;color:#f0dca9;margin-top:5px}
+.category-tile-custom{background:var(--cream);color:var(--ink);border:1px solid #e7dcc5;align-items:center;justify-content:center;text-align:center}
+.category-tile-custom .category-tile-copy{align-items:center}
+.category-tile-custom .category-tile-copy small{color:#83796a}
+.category-custom-icon{width:55px;height:55px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);margin-bottom:5px}
+.customize-feature{display:grid;grid-template-columns:1fr 1fr;background:var(--cream);margin:40px 0}
+.customize-feature-image{min-height:440px;background:url('https://images.unsplash.com/photo-1590736969955-71cc94901144?auto=format&fit=crop&w=1100&q=85') center/cover}
+.customize-feature-copy{align-self:center;padding:55px 13%}
+.customize-feature-copy h2,.instagram-section h2{font:400 43px/1.2 var(--serif);margin:17px 0}
+.customize-feature-copy h2 em,.instagram-section h2 em{color:var(--gold);font-weight:400}
+.customize-feature-copy p,.instagram-section p{font-size:12px;line-height:1.9;color:#797267}
+.customize-feature-copy ul{list-style:none;padding:0;margin:22px 0 26px;display:grid;gap:12px}
+.customize-feature-copy li{font-size:11px;color:#5d5549}
+.why-section,.how-section{padding:75px 8.3%}
+.centered-heading{justify-content:center;text-align:center}
+.why-grid,.how-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:25px;margin-top:35px}
+.why-grid article,.how-grid article{text-align:center;padding:20px 12px}
+.why-grid svg,.how-grid svg{width:25px;height:25px;color:var(--gold);stroke-width:1.4}
+.why-grid h3,.how-grid h3{font:400 18px var(--serif);margin:15px 0 8px}
+.why-grid p,.how-grid p{font-size:10px;line-height:1.8;color:#8b8378;margin:0}
+.how-section{background:#fbfaf7}.how-grid article>b{display:block;color:#b99b5a;font:italic 16px var(--serif);margin-bottom:16px}
+.instagram-section{padding:76px 8.3%;display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;gap:45px}
+.instagram-section h2{font-size:38px}.instagram-visuals{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.instagram-visuals img{width:100%;aspect-ratio:1;object-fit:cover}
+.footer-bottom-links{grid-column:1/-1;display:flex;justify-content:center;gap:25px;flex-wrap:wrap;color:#c9b181;font-size:9px}
+.detail-image-zoom{position:relative;overflow:hidden}.detail-image-zoom img{transition:transform .5s}.detail-image-zoom:hover img{transform:scale(1.08)}
+.image-caption{position:absolute;bottom:14px;left:14px;background:#fffdf0e8;padding:9px 12px;color:#77613a;font-size:8px;letter-spacing:1.1px}
+.customize-panel select{width:100%;border:1px solid #e9e3d8;background:#fff;padding:11px 12px;color:var(--ink);font:inherit;font-size:12px;outline:0}
+.customize-panel select:focus{border-color:var(--gold)}
+.gift-wrap-option{display:flex;align-items:center;gap:9px;font-size:11px;color:#514a40}.gift-wrap-option input{accent-color:var(--gold);width:16px;height:16px}
+.quantity-field{max-width:130px}.custom-preview{border:1px dashed #d7c69e;background:#fff;padding:13px}
+.custom-preview>span{display:flex;align-items:center;gap:7px;font-size:9px;letter-spacing:1px;color:#8a713a}
+.custom-preview p{font:16px var(--serif);margin:9px 0 4px}.custom-preview small{font-size:10px;color:#8a8276}
+.estimate-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:15px;font-size:12px}
+.estimate-row strong{font:500 19px var(--serif);color:var(--burgundy)}.estimate-note{font-size:9px;line-height:1.6;color:#8d8579;margin:0}
+.whatsapp-order-button{margin-top:10px;border:1px solid #d7c69e;background:#fff;color:#65532f}
+@media(max-width:900px){.category-section,.why-section,.how-section,.instagram-section{padding-left:6%;padding-right:6%}.category-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.customize-feature-copy{padding:40px 9%}}
+@media(max-width:650px){.hero-actions{gap:8px}.hero-actions .button{padding:13px 14px;font-size:10px}.category-section{padding:55px 18px 18px}.category-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.category-tile{height:170px}.category-tile-copy{padding:13px}.category-tile-copy strong{font-size:17px}.category-tile-copy small{font-size:8px}.customize-feature{grid-template-columns:1fr;margin:25px 0}.customize-feature-image{min-height:250px}.customize-feature-copy{padding:38px 8%}.customize-feature-copy h2,.instagram-section h2{font-size:36px}.why-section,.how-section{padding:55px 18px}.why-grid,.how-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.why-grid article,.how-grid article{padding:15px 8px}.instagram-section{padding:55px 18px;grid-template-columns:1fr;gap:22px}.instagram-visuals{gap:7px}.footer-bottom-links{gap:13px 18px}.customize-panel{gap:11px}}
