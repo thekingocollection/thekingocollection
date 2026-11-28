@@ -1,4 +1,4 @@
-import { Heart, Instagram, MapPin, MessageCircle } from 'lucide-react';
+import { Heart, Instagram, MessageCircle } from 'lucide-react';
 import Link from 'next/link';
 import { Storefront } from '@/components/storefront';
 
