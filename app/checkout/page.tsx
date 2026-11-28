@@ -40,7 +40,7 @@ export default function CheckoutPage() {
           const verify=await fetch('/api/payments/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...response,storeOrderId:payment.storeOrderId})});
           const result=await verify.json();
           if(!verify.ok){setError(result.error||'Payment confirmation is pending. Save your payment ID and contact support.');return;}
-          clearCart();router.push('/account?order='+encodeURIComponent(result.orderId));
+          clearCart();router.push('/order-success?order='+encodeURIComponent(result.orderId));
         },
         modal:{ondismiss:()=>setBusy(false)}
       });
@@ -61,9 +61,9 @@ export default function CheckoutPage() {
         <label>PIN code<input required inputMode="numeric" pattern="[0-9]{6}" maxLength={6} value={form.pincode} onChange={e=>setForm({...form,pincode:e.target.value})}/></label>
         <label>City / Town<input required value={form.city} onChange={e=>setForm({...form,city:e.target.value})}/></label>
         <label>State<input required value={form.state} onChange={e=>setForm({...form,state:e.target.value})}/></label>
-        <label className="form-wide">Gift note / personalization (optional)<textarea rows={2} maxLength={1000} value={form.note} onChange={e=>setForm({...form,note:e.target.value})}/></label>
+        <label className="form-wide">Additional order note (optional)<textarea rows={2} maxLength={1000} value={form.note} onChange={e=>setForm({...form,note:e.target.value})}/></label>
         {error&&<p role="alert" style={{color:'#a22'}}>{error}</p>}
-        <button className="button button-dark" disabled={busy}>{busy?'Please wait…':'Pay securely with Razorpay'}</button>
+        <button className="button button-dark" disabled={busy}>{busy?'Please wait…':'Place order & pay securely'}</button>
         <p className="checkout-safe"><ShieldCheck size={15}/> Payment confirmation is verified securely on our server.</p>
       </form>
       <aside className="order-summary"><span className="eyebrow">YOUR ORDER</span>{lines.map(line=><div className="summary-row" key={line.productId}><span>{line.product!.name} × {line.quantity}</span><strong>{formatPrice(line.product!.price*line.quantity)}</strong></div>)}<div className="summary-row"><span>Total</span><strong>{formatPrice(total)}</strong></div><p className="shipping-note">Delivery fee is not included unless shown at checkout. We will confirm delivery availability for your PIN code.</p></aside>
