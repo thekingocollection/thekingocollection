@@ -104,3 +104,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .personalization-note b{font-weight:600;color:#4b443b}
 .detail-fineprint{font-size:10px;line-height:1.6;color:#8b8378;margin-top:12px}
 @media(max-width:650px){.customize-panel{padding:15px}.customize-two-col{grid-template-columns:1fr}}
+
+.order-success-page{min-height:68vh;display:grid;place-items:center;padding-top:55px;padding-bottom:65px}
+.order-success-card{width:min(100%,620px);padding:clamp(24px,5vw,48px);border:1px solid var(--line);background:#fffdf9;text-align:center;display:flex;align-items:center;flex-direction:column;gap:17px}
+.order-success-card>svg{color:var(--gold)}
+.order-success-card h1{font-family:Georgia,serif;font-size:clamp(34px,6vw,52px);font-weight:400;margin:0}
+.order-success-card h1 em{color:var(--gold);font-weight:400}
+.order-success-card>p{max-width:430px;font-size:13px;line-height:1.8;color:#756d61;margin:0}
+.order-reference{width:100%;padding:15px;border:1px dashed #d8c9a8;background:#fff;text-align:center;display:flex;flex-direction:column;gap:7px}
+.order-reference span{font-size:9px;letter-spacing:1.5px;color:#8b806e}
+.order-reference strong{font-size:13px;overflow-wrap:anywhere}
+.order-success-card .order-next-step{display:flex;align-items:center;justify-content:center;gap:8px}
