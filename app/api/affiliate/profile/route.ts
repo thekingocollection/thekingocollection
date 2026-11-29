@@ -3,7 +3,7 @@ import { createClient } from '@supabase/supabase-js';
 import { getSupabaseAdmin } from '@/lib/supabase/server';
 export const runtime = 'nodejs';
 async function currentUser(request:NextRequest){
- const token=request.headers.get('authorization')?.match(/^Bearer\\s+(.+)$/i)?.[1]; if(!token)return null;
+ const token=request.headers.get('authorization')?.match(/^Bearer\s+(.+)$/i)?.[1]; if(!token)return null;
  const client=createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!,process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,{auth:{persistSession:false}});
  const {data,error}=await client.auth.getUser(token); return error?null:data.user;
 }
@@ -17,7 +17,7 @@ export async function GET(request:NextRequest){
 }
 export async function POST(request:NextRequest){
  const user=await currentUser(request);if(!user)return NextResponse.json({error:'Please sign in.'},{status:401});
- try{const b=await request.json();const full_name=String(b.full_name||'').trim().slice(0,100),phone=String(b.phone||'').replace(/\\D/g,'').slice(-10),upi_id=String(b.upi_id||'').trim().slice(0,100);
+ try{const b=await request.json();const full_name=String(b.full_name||'').trim().slice(0,100),phone=String(b.phone||'').replace(/\D/g,'').slice(-10),upi_id=String(b.upi_id||'').trim().slice(0,100);
  if(full_name.length<2||phone.length!==10)return NextResponse.json({error:'Enter your name and valid 10-digit mobile number.'},{status:400});
  const db=getSupabaseAdmin();const {data:existing}=await db.from('affiliates').select('id').eq('user_id',user.id).maybeSingle();if(existing)return NextResponse.json({error:'Affiliate application already exists.'},{status:409});
  const code='TKC'+Math.random().toString(36).slice(2,8).toUpperCase();
