@@ -1,0 +1,3 @@
+import {NextRequest,NextResponse} from 'next/server';import {getSupabaseAdmin} from '@/lib/supabase/server';
+export const runtime='nodejs';
+export async function POST(request:NextRequest){try{const code=String((await request.json()).code||'').toUpperCase();if(!/^[A-Z0-9]{5,16}$/.test(code))return NextResponse.json({ok:true});const db=getSupabaseAdmin();const {data}=await db.from('affiliates').select('id,total_clicks').eq('affiliate_code',code).eq('status','active').maybeSingle();if(data)await db.from('affiliates').update({total_clicks:Number(data.total_clicks||0)+1}).eq('id',data.id);return NextResponse.json({ok:true});}catch{return NextResponse.json({ok:true});}}
