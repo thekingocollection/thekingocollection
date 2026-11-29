@@ -19,7 +19,8 @@ export async function POST(request: NextRequest) {
     if (!razorpayOrderId) return NextResponse.json({ received: true });
     const supabase = getSupabaseAdmin();
     if (event.event === 'payment.captured') {
-      await supabase.from('orders').update({ payment_status: 'paid', order_status: 'confirmed', razorpay_payment_id: payment.id }).eq('razorpay_order_id', razorpayOrderId).eq('payment_status', 'pending');
+      const {data:order}=await supabase.from('orders').update({ payment_status: 'paid', order_status: 'confirmed', razorpay_payment_id: payment.id }).eq('razorpay_order_id', razorpayOrderId).eq('payment_status', 'pending').select('id,affiliate_id,total_amount,affiliate_commission_rate,affiliate_commission_amount').maybeSingle();
+      if(order?.affiliate_id && Number(order.affiliate_commission_amount)>0){const {error:ledgerError}=await supabase.from('affiliate_commissions').upsert({affiliate_id:order.affiliate_id,order_id:order.id,order_amount:order.total_amount,commission_rate:order.affiliate_commission_rate,commission_amount:order.affiliate_commission_amount,status:'pending'},{onConflict:'order_id',ignoreDuplicates:true});if(ledgerError)console.error('Affiliate commission ledger error',ledgerError);}
     } else if (event.event === 'payment.failed') {
       await supabase.from('orders').update({ payment_status: 'failed' }).eq('razorpay_order_id', razorpayOrderId).eq('payment_status', 'pending');
     }
