@@ -57,6 +57,19 @@ export function Collection3D() {
     if (!stage) return;
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reveal = new IntersectionObserver(([entry]) => stage.classList.toggle('is-in-view', entry.isIntersecting), { threshold: 0.2 });
+    reveal.observe(stage);
+    const onPointerMove = (event: PointerEvent) => {
+      if (event.pointerType === 'touch' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const rect = stage.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      stage.style.setProperty('--pointer-x', (x * 7).toFixed(2) + 'deg');
+      stage.style.setProperty('--pointer-y', (y * -6).toFixed(2) + 'deg');
+    };
+    const onPointerLeave = () => { stage.style.setProperty('--pointer-x', '0deg'); stage.style.setProperty('--pointer-y', '0deg'); };
+    stage.addEventListener('pointermove', onPointerMove);
+    stage.addEventListener('pointerleave', onPointerLeave);
     if (reduceMotion) {
       stage.style.setProperty('--scroll-progress', '0.5');
       return;
@@ -80,12 +93,23 @@ export function Collection3D() {
       cancelAnimationFrame(frame);
       window.removeEventListener('scroll', update);
       window.removeEventListener('resize', update);
+      reveal.disconnect();
+      stage.removeEventListener('pointermove', onPointerMove);
+      stage.removeEventListener('pointerleave', onPointerLeave);
     };
   }, []);
 
   return (
     <div className="collection-3d" ref={stageRef} aria-label="Explore The Kingo Collection">
       <div className="collection-3d-glow" aria-hidden="true" />
+      <div className="tkc-giftbox-wrap" aria-hidden="true">
+        <div className="tkc-giftbox-aura" />
+        <div className="tkc-giftbox">
+          <div className="tkc-giftbox-base"><span className="tkc-giftbox-ribbon-v"/><span className="tkc-giftbox-ribbon-h"/><span className="tkc-giftbox-bow">✳</span></div>
+          <div className="tkc-giftbox-lid"><span className="tkc-giftbox-lid-ribbon"/></div>
+        </div>
+        <span className="tkc-giftbox-particle tkc-giftbox-p1">✦</span><span className="tkc-giftbox-particle tkc-giftbox-p2">✧</span><span className="tkc-giftbox-particle tkc-giftbox-p3">✦</span><span className="tkc-giftbox-particle tkc-giftbox-p4">✧</span>
+      </div>
       <div className="collection-3d-orbit collection-3d-orbit-one" aria-hidden="true" />
       <div className="collection-3d-orbit collection-3d-orbit-two" aria-hidden="true" />
       <div className="collection-3d-cards">
