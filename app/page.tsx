@@ -4,6 +4,7 @@ import { Storefront } from '@/components/storefront';
 import { ReviewsSection } from '@/components/reviews-section';
 import { AffiliateClickTracker } from '@/components/affiliate-click-tracker';
 import { Collection3D } from '@/components/collection-3d';
+import { ScrollReveal } from '@/components/scroll-reveal';
 
 const categories = [
   ['Embroidery Hoops','Hand-stitched memories','https://images.unsplash.com/photo-1590736969955-71cc94901144?auto=format&fit=crop&w=800&q=85'],
@@ -15,6 +16,7 @@ const categories = [
 export default function HomePage() {
  return <>
   <AffiliateClickTracker/>
+  <ScrollReveal/>
   <main>
    <section className="hero"><div className="hero-copy"><span className="eyebrow"><span className="eyebrow-line"/> GIFTS THAT TELL YOUR STORY</span><h1>Make every<br/><em>moment</em> special.</h1><p>Beautifully handcrafted gifts, customized with your memories. Thoughtful keepsakes for the people who make life special.</p><div className="hero-actions"><a className="button button-dark" href="#shop">Explore collection <span>↗</span></a><a className="button button-outline" href="#customize">Customize your gift</a></div><div className="hero-note"><Heart size={15}/> Handmade with love, gifted with meaning.</div></div><div className="hero-art"><Collection3D /></div><div className="hero-side-label">THE KINGO COLLECTION · INDIA</div></section>
    <section className="promise-strip"><span>✳ HANDMADE WITH LOVE</span><span>✳ CUSTOMIZATION AVAILABLE</span><span>✳ THOUGHTFUL PACKAGING</span></section>

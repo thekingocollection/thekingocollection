@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
+import { useStore } from '@/components/store-provider';
 
 const pieces = [
   {
@@ -36,7 +37,20 @@ const pieces = [
 ];
 
 export function Collection3D() {
+  const { products } = useStore();
   const stageRef = useRef<HTMLDivElement>(null);
+
+  const displayPieces = useMemo(() => {
+    const live = products.filter(product => product.image).slice(0, 3);
+    if (!live.length) return pieces;
+    return live.map((product, index) => ({
+      title: product.name,
+      note: product.personalization ? 'Customize available' : product.category,
+      image: product.image,
+      className: ['piece-hoop', 'piece-frame', 'piece-wedding'][index],
+      x: [-108, 96, -8][index], y: [12, -34, 100][index], z: [38, 82, 116][index], rotate: [-10, 9, -3][index],
+    }));
+  }, [products]);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -45,9 +59,22 @@ export function Collection3D() {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduceMotion) {
       stage.style.setProperty('--scroll-progress', '0.5');
+      stage.classList.add('is-in-view');
       return;
     }
-
+    const reveal = new IntersectionObserver(([entry]) => stage.classList.toggle('is-in-view', entry.isIntersecting), { threshold: 0.2 });
+    reveal.observe(stage);
+    const onPointerMove = (event: PointerEvent) => {
+      if (event.pointerType === 'touch' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const rect = stage.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      stage.style.setProperty('--pointer-x', (x * 7).toFixed(2) + 'deg');
+      stage.style.setProperty('--pointer-y', (y * -6).toFixed(2) + 'deg');
+    };
+    const onPointerLeave = () => { stage.style.setProperty('--pointer-x', '0deg'); stage.style.setProperty('--pointer-y', '0deg'); };
+    stage.addEventListener('pointermove', onPointerMove);
+    stage.addEventListener('pointerleave', onPointerLeave);
     let frame = 0;
     const update = () => {
       cancelAnimationFrame(frame);
@@ -66,24 +93,35 @@ export function Collection3D() {
       cancelAnimationFrame(frame);
       window.removeEventListener('scroll', update);
       window.removeEventListener('resize', update);
+      reveal.disconnect();
+      stage.removeEventListener('pointermove', onPointerMove);
+      stage.removeEventListener('pointerleave', onPointerLeave);
     };
   }, []);
 
   return (
     <div className="collection-3d" ref={stageRef} aria-label="Explore The Kingo Collection">
       <div className="collection-3d-glow" aria-hidden="true" />
+      <div className="tkc-giftbox-wrap" aria-hidden="true">
+        <div className="tkc-giftbox-aura" />
+        <div className="tkc-giftbox">
+          <div className="tkc-giftbox-base"><span className="tkc-giftbox-ribbon-v"/><span className="tkc-giftbox-ribbon-h"/><span className="tkc-giftbox-bow">✳</span></div>
+          <div className="tkc-giftbox-lid"><span className="tkc-giftbox-lid-ribbon"/></div>
+        </div>
+        <span className="tkc-giftbox-particle tkc-giftbox-p1">✦</span><span className="tkc-giftbox-particle tkc-giftbox-p2">✧</span><span className="tkc-giftbox-particle tkc-giftbox-p3">✦</span><span className="tkc-giftbox-particle tkc-giftbox-p4">✧</span>
+      </div>
       <div className="collection-3d-orbit collection-3d-orbit-one" aria-hidden="true" />
       <div className="collection-3d-orbit collection-3d-orbit-two" aria-hidden="true" />
       <div className="collection-3d-cards">
-        {pieces.map((piece, index) => (
+        {displayPieces.map((piece, index) => (
           <article
             className={`collection-3d-card ${piece.className}`}
             key={piece.title}
             style={{
-              '--piece-x': piece.x,
-              '--piece-y': piece.y,
-              '--piece-z': piece.z,
-              '--piece-rotate': piece.rotate,
+              '--piece-x': `${piece.x}px`,
+              '--piece-y': `${piece.y}px`,
+              '--piece-z': `${piece.z}px`,
+              '--piece-rotate': `${piece.rotate}deg`,
               '--piece-order': index,
             } as React.CSSProperties}
           >
