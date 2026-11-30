@@ -611,20 +611,20 @@ body{background:#FFF7EA;color:#292929}
   border-radius:50%;
   background:radial-gradient(ellipse,rgba(201,162,39,.15),rgba(201,162,39,.035) 42%,transparent 70%);
   filter:blur(16px);
-  transform:translateZ(-70px) scale(calc(1 + var(--scroll-progress)*.12));
+  transform:translateZ(-70px) scale(1.06);
 }
 .collection-3d-orbit{
   position:absolute;left:50%;top:48%;
   width:66%;height:52%;
   border:1px solid rgba(177,138,67,.22);
   border-radius:50%;
-  transform:translate(-50%,-50%) rotateX(67deg) rotateZ(calc((var(--scroll-progress) - .5)*22deg));
+  transform:translate(-50%,-50%) rotateX(67deg) rotateZ(-11deg);
   pointer-events:none;
 }
 .collection-3d-orbit-two{
   width:82%;height:68%;
   border-color:rgba(177,138,67,.12);
-  transform:translate(-50%,-50%) rotateX(67deg) rotateZ(calc(72deg + (var(--scroll-progress) - .5)*-18deg));
+  transform:translate(-50%,-50%) rotateX(67deg) rotateZ(72deg);
 }
 .collection-3d-cards{
   position:absolute;inset:0;
@@ -641,9 +641,10 @@ body{background:#FFF7EA;color:#292929}
   box-shadow:0 24px 65px rgba(48,35,16,.16),0 3px 10px rgba(48,35,16,.06);
   transform-style:preserve-3d;
   transform:
-    translate3d(calc(-50% + var(--piece-x)*1px),calc(-50% + var(--piece-y)*1px + (var(--scroll-progress) - .5)*-46px),calc(var(--piece-z)*1px))
-    rotateY(calc(var(--piece-rotate)*1deg + (var(--scroll-progress) - .5)*-15deg))
-    rotateX(calc(5deg + (var(--scroll-progress) - .5)*7deg));
+    translate(-50%,-50%)
+    translate3d(var(--piece-x),var(--piece-y),var(--piece-z))
+    rotateY(var(--piece-rotate))
+    rotateX(5deg);
   transition:box-shadow .35s ease;
   will-change:transform;
   animation:tkc-card-float 6s ease-in-out infinite;
@@ -697,9 +698,9 @@ body{background:#FFF7EA;color:#292929}
   .hero-art{height:370px;min-height:370px;margin-top:14px;max-width:100%;overflow:hidden}
   .collection-3d{min-height:370px}
   .collection-3d-card{width:clamp(124px,37vw,160px);padding:5px}
-  .piece-hoop{--piece-x:-68!important;--piece-y:5!important;--piece-z:24!important}
-  .piece-frame{--piece-x:65!important;--piece-y:-27!important;--piece-z:55!important}
-  .piece-wedding{--piece-x:0!important;--piece-y:72!important;--piece-z:82!important}
+   .piece-hoop{--piece-x:-68px!important;--piece-y:5px!important;--piece-z:24px!important;--piece-rotate:-10deg!important}
+   .piece-frame{--piece-x:65px!important;--piece-y:-27px!important;--piece-z:55px!important;--piece-rotate:9deg!important}
+   .piece-wedding{--piece-x:0px!important;--piece-y:72px!important;--piece-z:82px!important;--piece-rotate:-3deg!important}
   .collection-3d-seal{width:58px;height:58px;transform:translate(-50%,-50%) translateZ(115px)}
   .collection-3d-seal span{font-size:17px}
   .collection-3d-seal small{font-size:5px}
