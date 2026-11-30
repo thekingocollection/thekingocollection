@@ -57,6 +57,11 @@ export function Collection3D() {
     if (!stage) return;
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
+      stage.style.setProperty('--scroll-progress', '0.5');
+      stage.classList.add('is-in-view');
+      return;
+    }
     const reveal = new IntersectionObserver(([entry]) => stage.classList.toggle('is-in-view', entry.isIntersecting), { threshold: 0.2 });
     reveal.observe(stage);
     const onPointerMove = (event: PointerEvent) => {
@@ -70,11 +75,6 @@ export function Collection3D() {
     const onPointerLeave = () => { stage.style.setProperty('--pointer-x', '0deg'); stage.style.setProperty('--pointer-y', '0deg'); };
     stage.addEventListener('pointermove', onPointerMove);
     stage.addEventListener('pointerleave', onPointerLeave);
-    if (reduceMotion) {
-      stage.style.setProperty('--scroll-progress', '0.5');
-      return;
-    }
-
     let frame = 0;
     const update = () => {
       cancelAnimationFrame(frame);
