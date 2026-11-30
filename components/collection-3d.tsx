@@ -80,10 +80,10 @@ export function Collection3D() {
             className={`collection-3d-card ${piece.className}`}
             key={piece.title}
             style={{
-              '--piece-x': piece.x,
-              '--piece-y': piece.y,
-              '--piece-z': piece.z,
-              '--piece-rotate': piece.rotate,
+              '--piece-x': `${piece.x}px`,
+              '--piece-y': `${piece.y}px`,
+              '--piece-z': `${piece.z}px`,
+              '--piece-rotate': `${piece.rotate}deg`,
               '--piece-order': index,
             } as React.CSSProperties}
           >
