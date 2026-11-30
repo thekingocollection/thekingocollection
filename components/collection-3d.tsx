@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
+import { useStore } from '@/components/store-provider';
 
 const pieces = [
   {
@@ -36,7 +37,20 @@ const pieces = [
 ];
 
 export function Collection3D() {
+  const { products } = useStore();
   const stageRef = useRef<HTMLDivElement>(null);
+
+  const displayPieces = useMemo(() => {
+    const live = products.filter(product => product.image).slice(0, 3);
+    if (!live.length) return pieces;
+    return live.map((product, index) => ({
+      title: product.name,
+      note: product.personalization ? 'Customize available' : product.category,
+      image: product.image,
+      className: ['piece-hoop', 'piece-frame', 'piece-wedding'][index],
+      x: [-108, 96, -8][index], y: [12, -34, 100][index], z: [38, 82, 116][index], rotate: [-10, 9, -3][index],
+    }));
+  }, [products]);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -75,7 +89,7 @@ export function Collection3D() {
       <div className="collection-3d-orbit collection-3d-orbit-one" aria-hidden="true" />
       <div className="collection-3d-orbit collection-3d-orbit-two" aria-hidden="true" />
       <div className="collection-3d-cards">
-        {pieces.map((piece, index) => (
+        {displayPieces.map((piece, index) => (
           <article
             className={`collection-3d-card ${piece.className}`}
             key={piece.title}
