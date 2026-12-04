@@ -35,7 +35,7 @@ export default function CheckoutPage() {
         description:'Personalized gift order',order_id:payment.razorpayOrderId,
         prefill:{name:form.customerName,contact:form.phone},
         notes:{store_order_id:payment.storeOrderId},
-        theme:{color:'#b28a45'},
+        theme:{color:'#C9A227'},
         handler:async (response:Record<string,string>)=>{
           const verify=await fetch('/api/payments/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...response,storeOrderId:payment.storeOrderId})});
           const result=await verify.json();
